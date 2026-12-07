@@ -1,9 +1,10 @@
-# easy-browser-use-skill
+# easy-browser-use (Edge)
 
-Agent Skill that tells an agent in any harness how to drive the user's real, signed-in Chrome through an existing MCP server, [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp). Its sibling, [easy-computer-use](https://github.com/LeeorNahum/easy-computer-use-skill), covers the Windows desktop.
+Agent Skill for driving the user's own signed-in Microsoft Edge from any harness through the chrome-devtools MCP server.
 
-On Windows it also ships a launcher to register in place of the plain server command, which keeps itself up to date, sends Google no usage statistics, and lets the server's file tools reach any folder on the local drives, and a script that answers the browser's Save As and Open dialogs.
+Curated by [Leeor Nahum](https://github.com/LeeorNahum). This is an Edge edition of his
+[easy-browser-use-skill](https://github.com/LeeorNahum/easy-browser-use-skill), which targets Chrome.
 
-- `SKILL.md` and `references/`: what the server reaches, the order of calls, the traps, and setup
-- `scripts/` and `package.json`: the launcher and its scripts
-- `AGENTS.md`: rules for editing this skill
+- SKILL.md: order of calls, tabs and pages, traps
+- references/setup.md: registering the server against Edge's profile
+- scripts/allow-edge-debugging.ps1: clicks Edge's "Allow remote debugging?" prompt on Windows
