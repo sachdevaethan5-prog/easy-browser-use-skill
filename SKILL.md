@@ -4,7 +4,7 @@ description: "Use for any browser use, and when a task needs the user's own sign
 compatibility: "Needs the chrome-devtools MCP server registered in the harness, a current Node.js LTS with npx, and Edge 144 or later (tested on Edge 158)."
 metadata:
   author: "Leeor Nahum"
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Easy Browser Use
@@ -21,7 +21,7 @@ To register the server on a machine, or when it attaches to the wrong browser or
 
 ## Tabs And Pages
 
-- Each new connection to Edge makes it show an "Allow remote debugging?" prompt, and the first call returns once that prompt is answered. Automate it on Windows: before the first browser call of a session, read `scripts/allow-edge-debugging.ps1` from this skill, save it under the session's scratch folder, and start it in the background with `powershell -NoProfile -ExecutionPolicy Bypass -File <path> -Seconds 90`. It waits for the Allow button and clicks it through UI Automation (tested 2026-12-06, about 3 seconds), then exits; it prints `no prompt` if none appeared. Start it only for a connection the agent itself is making, never as a standing watcher. Where the script cannot run, or when a first call hangs anyway, tell the user the prompt is waiting. Make a failed or cancelled call again only after checking that what it was meant to do has not already happened.
+- Each new connection to Edge makes it show an "Allow remote debugging?" prompt, and the first call returns once that prompt is answered. Automate it on Windows: before the first browser call of a session, read `scripts/allow-edge-debugging.ps1` from this skill, save it under the session's scratch folder, and start it in the background with `powershell -NoProfile -ExecutionPolicy Bypass -File <path> -Seconds 90`. Wait for its `ready` line before making the call: prompts already on screen at that point are ignored, and only one that appears afterwards is clicked, through UI Automation (tested 2026-12-25). It prints `allowed` and exits, or `no prompt` if none appeared. A call that times out leaves its prompt on screen, and allowing that old prompt connects nothing, so for another try start the script again and wait for `ready` again. The user can cancel leftover prompts. Start it only for a connection the agent itself is making, never as a standing watcher. Where the script cannot run, or when a first call hangs anyway, tell the user the prompt is waiting. Make a failed or cancelled call again only after checking that what it was meant to do has not already happened.
 - With several Edge profiles open, the server attaches to the one Edge treats as default. A tab or sign-in that is missing may be in another profile.
 - To act on a tab the user has open, list the pages, match on title and URL, say which tab was chosen, and pass its id. It does not have to be selected or in front. Bring it to the front only when the user should end up looking at it.
 - The `[selected]` marker in the list is the server's own bookkeeping, not the tab the user is looking at, and no tool falls back to it.
