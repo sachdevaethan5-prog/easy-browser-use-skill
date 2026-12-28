@@ -4,7 +4,7 @@ Let your coding agent work in the Microsoft Edge you already have open, on the s
 
 This is a copy of Leeor Nahum's [Easy Browser Use](https://github.com/LeeorNahum/easy-browser-use-skill), changed for Edge on Windows. **If you use Chrome, get his**, which has changed a lot since.
 
-The agent can read and do anything on those sites that you can, and nothing in the skill makes it ask before it sends, buys or deletes. The skill is two Markdown files and one small script. The script answers Edge's remote debugging prompt for you, or you can click it yourself. Read [SKILL.md](SKILL.md) first.
+The agent can read and do anything on those sites that you can, and nothing in the skill makes it ask before it sends, buys or deletes. The skill is two Markdown files and two small scripts. One answers Edge's remote debugging prompt for you. The other tells your Edge profiles apart. Read [SKILL.md](SKILL.md) first.
 
 ```bash
 npx skills add sachdevaethan5-prog/easy-browser-use-skill
@@ -26,10 +26,11 @@ The agent can do the first step. You do the second.
 ## How it works
 
 1. The browser server connects to the Edge you have open, with your sign-ins.
-2. Edge asks whether to allow remote debugging. The script clicks Allow on that one new prompt, then stops.
-3. The agent opens its own tab in the background, or finds the one you mean by its title and address.
-4. It reads the page, clicks, fills in fields and uploads files without touching your mouse or keyboard.
-5. It reads the page again to check that it worked, and closes the tab it opened.
+2. Edge asks whether to allow remote debugging. The agent always runs a script first that clicks Allow on that one new prompt, then stops.
+3. A second script lists your Edge profiles and which tabs are in each, so the agent works in the right one.
+4. The agent opens its own tab in the background, or finds the one you mean by its title and address.
+5. It reads the page, clicks, fills in fields and uploads files without touching your mouse or keyboard.
+6. It reads the page again to check that it worked, and closes the tab it opened.
 
 ## Know this first
 
@@ -41,7 +42,7 @@ The agent can do the first step. You do the second.
 - Google's server [sends usage statistics to Google](https://github.com/ChromeDevTools/chrome-devtools-mcp#usage-statistics) unless you add `--no-usage-statistics` to the setup command.
 - It has the same name as Leeor's skill, so don't install both.
 - It can't use Edge's own windows, such as the print and save dialogs.
-- With several Edge profiles open, it connects to the default one.
+- It reaches every Edge profile that has a window open, including one that is signed in as someone else. The agent picks the profile that fits the task, and asks if two fit.
 - It was run in Claude Code on Windows 11. For public pages, your agent's normal web search is simpler.
 
 ## Install by hand, update, remove
@@ -66,6 +67,7 @@ For Codex the folder is `$HOME/.agents/skills/easy-browser-use`. To remove the b
 - [SKILL.md](SKILL.md): how the agent finds tabs, clicks, uploads and checks its work
 - [references/setup.md](references/setup.md): setup for Edge
 - [scripts/allow-edge-debugging.ps1](scripts/allow-edge-debugging.ps1): the script that clicks Allow
+- [scripts/edge-profiles.ps1](scripts/edge-profiles.ps1): the script that lists each profile and its tabs
 - [examples/](examples/link-card): the run above
 
 ## Credit and license
