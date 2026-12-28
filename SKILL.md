@@ -4,7 +4,7 @@ description: "Use for any browser use, and when a task needs the user's own sign
 compatibility: "Needs the chrome-devtools MCP server registered in the harness, a current Node.js LTS with npx, and Edge 144 or later (tested on Edge 158)."
 metadata:
   author: "Leeor Nahum"
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Easy Browser Use
@@ -43,10 +43,7 @@ Each new connection to Edge makes it show an "Allow remote debugging?" prompt, a
 
 ## Edge Profiles
 
-- Settle which profile the task belongs to before acting. A profile the user named, or the one holding the tab they pointed at, comes first. Otherwise:
-  - `Personal`, the user's own account: anything to do with the user, such as their own mail, accounts, school, projects and posts.
-  - `Personal 2`, the second account: anything for the other person whose account it is, and everything else that is not about the user.
-- Go by the account the script prints as well as the label, since labels can differ on another PC. If it is still unclear whose task it is, ask. With only one profile, use it.
+- Settle which profile the task belongs to before acting: the one the user named, else the one their own instructions give for that kind of task, else the one holding the tab they pointed at, else the one signed in to the account the task needs. If two still fit, ask. With only one profile, use it.
 - Say which profile is being used, by its label and account. Never move to another profile because a tab or sign-in is missing in the right one. Another profile can be another person's accounts.
 - The names mislead. The folder `Profile 1` can be the profile Edge calls "Profile 2". Match the user's words to the label or account in the script's output, and use the folder only in commands and paths.
 - Match a page to its profile by its title in the script's output. When the same title is open in two profiles, check the account the site shows before acting. If that does not settle it, open a tab of your own in the right profile.
