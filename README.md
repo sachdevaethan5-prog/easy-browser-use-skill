@@ -7,7 +7,7 @@ This is the Edge edition of [Easy Browser Use](https://github.com/LeeorNahum/eas
 The agent can read and do anything on those sites that you can, and nothing in the skill makes it ask before it sends, buys or deletes. The skill is two Markdown files and three small scripts. They answer Edge's remote debugging prompt, tell your Edge profiles apart, and open the agent's tabs out of your sight. Read [SKILL.md](SKILL.md) first.
 
 ```bash
-npx skills add sachdevaethan5-prog/easy-browser-use-skill
+npx skills add sachdevaethan5-prog/easy-edge-browser-use-skill
 ```
 
 That needs Node 22.20 and Edge 144, or later. If it asks, pick your agent. Then type `/easy-edge-browser-use` in Claude Code, or `$easy-edge-browser-use` in Codex, and ask it to set up your Edge. After [setup](#setup), start a new session and ask for what you want done in the browser.
@@ -58,7 +58,7 @@ npx skills remove easy-edge-browser-use
 Or clone it, then use `git pull` to update and delete the folder to remove it:
 
 ```bash
-git clone https://github.com/sachdevaethan5-prog/easy-browser-use-skill "$HOME/.claude/skills/easy-edge-browser-use"
+git clone https://github.com/sachdevaethan5-prog/easy-edge-browser-use-skill "$HOME/.claude/skills/easy-edge-browser-use"
 ```
 
 For Codex the folder is `$HOME/.agents/skills/easy-edge-browser-use`. To remove the browser server too, run `claude mcp remove chrome-devtools` or `codex mcp remove chrome-devtools`, and turn remote debugging off in Edge.
