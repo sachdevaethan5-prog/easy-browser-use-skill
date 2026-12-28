@@ -42,7 +42,7 @@ The agent can do the first step. You do the second.
 - Google's server [sends usage statistics to Google](https://github.com/ChromeDevTools/chrome-devtools-mcp#usage-statistics) unless you add `--no-usage-statistics` to the setup command.
 - It has the same name as Leeor's skill, so don't install both.
 - It can't use Edge's own windows, such as the print and save dialogs.
-- It reaches every Edge profile that has a window open, including one that is signed in as someone else. The agent picks the profile that fits the task, and asks if two fit.
+- It reaches every Edge profile that has a window open, including one that is signed in as someone else. The agent picks the profile that fits the task, and asks if two fit. [SKILL.md](SKILL.md) says what each profile is for under Edge Profiles, so change those two lines to match yours.
 - It was run in Claude Code on Windows 11. For public pages, your agent's normal web search is simpler.
 
 ## Install by hand, update, remove
